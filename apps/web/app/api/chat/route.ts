@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAnthropicClient, MODELS } from '@daily-digest/lib';
 import type { Story, ChatMessage } from '@daily-digest/lib';
 
+export const maxDuration = 60;
+
 const MAX_HISTORY = 10; // PRD Section 4.3
 const MAX_CONTEXT_TOKENS_APPROX = 800; // ~800 token cap for full-digest context
 

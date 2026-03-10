@@ -1,19 +1,14 @@
-import { NextResponse } from 'next/server';
 import { fetchAllPillars } from '@daily-digest/lib';
 import { runDigestPipeline } from '@daily-digest/lib';
+
+// Allow up to 60s on Vercel Pro; free tier caps at 10s regardless
+export const maxDuration = 60;
 
 // GET /api/digest — full digest run, streamed as Server-Sent Events
 // Each SSE event is a JSON-encoded DigestEvent from the orchestrator
 export async function GET() {
   const anthropicKey = process.env.ANTHROPIC_API_KEY ?? '';
   const newsApiKey = process.env.NEWS_API_KEY ?? '';
-
-  if (!anthropicKey) {
-    return NextResponse.json(
-      { error: { code: 'NO_API_KEY', message: 'ANTHROPIC_API_KEY is not configured.', retryable: false } },
-      { status: 500 },
-    );
-  }
 
   const encoder = new TextEncoder();
 
@@ -22,6 +17,17 @@ export async function GET() {
       const send = (event: object) => {
         controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
       };
+
+      if (!anthropicKey) {
+        send({
+          type: 'error',
+          code: 'NO_API_KEY',
+          message: 'ANTHROPIC_API_KEY is not configured. Add it in your Vercel project settings and redeploy.',
+          retryable: false,
+        });
+        controller.close();
+        return;
+      }
 
       try {
         // Stage 1: fetch news

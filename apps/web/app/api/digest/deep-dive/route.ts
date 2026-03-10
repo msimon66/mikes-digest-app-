@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateHistoricalComparison, generateScenarioPlanning } from '@daily-digest/lib';
 import type { Story } from '@daily-digest/lib';
 
+export const maxDuration = 60;
+
 // POST /api/digest/deep-dive
 // Body: { type: 'historical' | 'scenario', story: Story }
 export async function POST(request: NextRequest) {

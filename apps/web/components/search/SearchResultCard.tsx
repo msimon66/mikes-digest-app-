@@ -15,7 +15,7 @@ interface SearchResultCardProps {
 const PILLAR_LABELS: Record<string, string> = {
   geopolitical: 'Geopolitical Events',
   'us-politics': 'U.S. Politics',
-  'tech-economy': 'Technology & Economy',
+  'tech-economy': 'Technology & Science',
 };
 
 export function SearchResultCard({
