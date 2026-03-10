@@ -1,4 +1,4 @@
-import type { Story, ScenarioPlanning } from '@daily-digest/lib';
+import type { Story, ScenarioPlanning, HistoricalParallel } from '@daily-digest/lib';
 import { StoryCard } from '@/components/digest/StoryCard';
 
 interface SearchResultCardProps {
@@ -6,9 +6,9 @@ interface SearchResultCardProps {
   storyNumber: number;
   onPin: (story: Story) => void;
   isPinned: boolean;
-  fetchHistorical: (story: Story) => Promise<string>;
+  fetchHistorical: (story: Story) => Promise<HistoricalParallel[]>;
   fetchScenario: (story: Story) => Promise<ScenarioPlanning>;
-  historicalCache: Record<string, string>;
+  historicalCache: Record<string, HistoricalParallel[]>;
   scenarioCache: Record<string, ScenarioPlanning>;
 }
 

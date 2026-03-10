@@ -21,7 +21,7 @@ export const PROMPTS = {
 
   historicalComparison: (headline: string, summary: string) => ({
     system: 'You are a senior historian and geopolitical analyst. Return only valid JSON. No preamble.',
-    user: `Provide historical context for this news story.\n\nHEADLINE: ${headline}\nSUMMARY: ${summary}\n\nReturn exactly this JSON structure:\n{\n  "historicalComparison": "string"\n}\n\nRules:\n- 150–250 words total.\n- Include 1–2 specific named historical parallels with approximate dates.\n- Describe what happened then and how those situations resolved.\n- Note what is similar and what is meaningfully different about today's situation.\n- Analytical tone. No political opinion.\n- Return only valid JSON. No other text.`,
+    user: `Provide historical context for this news story as exactly 2 named historical parallels.\n\nHEADLINE: ${headline}\nSUMMARY: ${summary}\n\nReturn exactly this JSON structure:\n{\n  "parallels": [\n    { "title": "string", "body": "string" },\n    { "title": "string", "body": "string" }\n  ]\n}\n\nRules:\n- Exactly 2 parallels.\n- title: A concise label identifying the historical event and approximate dates, e.g. "Korean War (1950–1953)".\n- body: 60–100 words. Describe what happened, how it resolved, what is similar to today, and what is meaningfully different.\n- Analytical tone. No political opinion.\n- Return only valid JSON. No other text.`,
   }),
 
   scenarioPlanning: (headline: string, summary: string) => ({

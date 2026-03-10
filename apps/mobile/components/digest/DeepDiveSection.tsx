@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
-import type { Story, ScenarioPlanning } from '../../types/digest';
+import type { Story, ScenarioPlanning, HistoricalParallel } from '../../types/digest';
 
 interface DeepDiveSectionProps {
   story: Story;
   type: 'historical' | 'scenario';
-  fetchHistorical: (story: Story) => Promise<string>;
+  fetchHistorical: (story: Story) => Promise<HistoricalParallel[]>;
   fetchScenario: (story: Story) => Promise<ScenarioPlanning>;
-  historicalCache: Record<string, string>;
+  historicalCache: Record<string, HistoricalParallel[]>;
   scenarioCache: Record<string, ScenarioPlanning>;
 }
 
@@ -118,9 +118,18 @@ export function DeepDiveSection({
           )}
 
           {!isLoading && !error && type === 'historical' && cachedHistorical && (
-            <Text style={{ fontSize: 13, lineHeight: 20, color: '#374151' }}>
-              {cachedHistorical}
-            </Text>
+            <View style={{ gap: 16 }}>
+              {cachedHistorical.map((parallel, i) => (
+                <View key={i}>
+                  <Text style={{ fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.8, color: '#6B7280', marginBottom: 4 }}>
+                    {parallel.title}
+                  </Text>
+                  <Text style={{ fontSize: 13, lineHeight: 20, color: '#374151' }}>
+                    {parallel.body}
+                  </Text>
+                </View>
+              ))}
+            </View>
           )}
 
           {!isLoading && !error && type === 'scenario' && cachedScenario && (

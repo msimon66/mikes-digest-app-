@@ -1,19 +1,19 @@
 import { createAnthropicClient, MODELS, PROMPTS, parseJsonResponse, logUsage } from './index';
-import type { Story, ScenarioPlanning } from '../types';
+import type { Story, ScenarioPlanning, HistoricalParallel } from '../types';
 
 // Historical Comparison — single Sonnet call, on-demand per PRD Section 3.4
 export async function generateHistoricalComparison(
   story: Story,
   apiKey: string,
   timeoutMs = 30000,
-): Promise<string> {
+): Promise<HistoricalParallel[]> {
   const client = createAnthropicClient(apiKey);
   const prompt = PROMPTS.historicalComparison(story.headline, story.summary);
 
-  const makeCall = async (): Promise<string | null> => {
+  const makeCall = async (): Promise<HistoricalParallel[] | null> => {
     const response = await client.messages.create({
       model: MODELS.sonnet,
-      max_tokens: 500,
+      max_tokens: 600,
       system: prompt.system,
       messages: [{ role: 'user', content: prompt.user }],
     });
@@ -25,11 +25,12 @@ export async function generateHistoricalComparison(
       .map(b => b.text)
       .join('');
 
-    const parsed = parseJsonResponse<{ historicalComparison: string }>(text);
-    return parsed?.historicalComparison ?? null;
+    const parsed = parseJsonResponse<{ parallels: HistoricalParallel[] }>(text);
+    if (parsed?.parallels?.length) return parsed.parallels;
+    return null;
   };
 
-  const runWithTimeout = async (): Promise<string> => {
+  const runWithTimeout = async (): Promise<HistoricalParallel[]> => {
     const result = await makeCall();
     if (result) return result;
 

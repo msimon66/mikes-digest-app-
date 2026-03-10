@@ -30,8 +30,13 @@ export interface Story {
   sources: { title: string; url: string; source: string }[];
   publishedAt: string;
   // On-demand deep dives (null until loaded)
-  historicalComparison: string | null;
+  historicalComparison: HistoricalParallel[] | null;
   scenarioPlanning: ScenarioPlanning | null;
+}
+
+export interface HistoricalParallel {
+  title: string;
+  body: string;
 }
 
 export interface ScenarioPlanning {

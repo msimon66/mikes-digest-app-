@@ -6,14 +6,14 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from '@/components/ui/accordion';
-import type { Story, ScenarioPlanning } from '@daily-digest/lib';
+import type { Story, ScenarioPlanning, HistoricalParallel } from '@daily-digest/lib';
 
 interface DeepDiveAccordionProps {
   story: Story;
   type: 'historical' | 'scenario';
-  fetchHistorical: (story: Story) => Promise<string>;
+  fetchHistorical: (story: Story) => Promise<HistoricalParallel[]>;
   fetchScenario: (story: Story) => Promise<ScenarioPlanning>;
-  historicalCache: Record<string, string>;
+  historicalCache: Record<string, HistoricalParallel[]>;
   scenarioCache: Record<string, ScenarioPlanning>;
 }
 
@@ -109,7 +109,16 @@ export function DeepDiveAccordion({
           )}
 
           {!isLoading && !error && type === 'historical' && cachedHistorical && (
-            <p className="text-sm leading-relaxed text-gray-700 pb-3">{cachedHistorical}</p>
+            <div className="space-y-4 pb-3">
+              {cachedHistorical.map((parallel, i) => (
+                <div key={i}>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
+                    {parallel.title}
+                  </p>
+                  <p className="text-sm leading-relaxed text-gray-700">{parallel.body}</p>
+                </div>
+              ))}
+            </div>
           )}
 
           {!isLoading && !error && type === 'scenario' && cachedScenario && (

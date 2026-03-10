@@ -10,8 +10,13 @@ export interface Story {
   rightPerspective: string;
   sources: { title: string; url: string; source: string }[];
   publishedAt: string;
-  historicalComparison: string | null;
+  historicalComparison: HistoricalParallel[] | null;
   scenarioPlanning: ScenarioPlanning | null;
+}
+
+export interface HistoricalParallel {
+  title: string;
+  body: string;
 }
 
 export interface ScenarioPlanning {
