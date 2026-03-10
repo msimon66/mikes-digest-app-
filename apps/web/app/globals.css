@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -48,6 +49,14 @@
 }
 
 :root {
+  --bg: #FAFAF7;
+  --navy: #1A3A5C;
+  --navy-dark: #0D2236;
+  --left-bg: #EEF3FB;
+  --right-bg: #FBF1EE;
+  --error: #DC2626;
+  --success: #16A34A;
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -121,9 +130,15 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    @apply text-foreground;
   }
   html {
     @apply font-sans;
   }
+}
+
+.font-serif {
+  font-family: 'Playfair Display', serif;
 }

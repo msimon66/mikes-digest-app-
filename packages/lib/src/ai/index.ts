@@ -57,3 +57,25 @@ export function parseJsonResponse<T>(text: string): T | null {
 export function createAnthropicClient(apiKey: string): Anthropic {
   return new Anthropic({ apiKey });
 }
+
+// Token usage logger — writes to server console so cost can be tracked in logs
+export function logUsage(
+  label: string,
+  model: string,
+  usage: { input_tokens: number; output_tokens: number },
+): void {
+  // Approximate pricing (USD per million tokens) as of 2025
+  const inRate = model.includes('haiku') ? 0.80 : 3.00;
+  const outRate = model.includes('haiku') ? 4.00 : 15.00;
+  const cost =
+    (usage.input_tokens / 1_000_000) * inRate +
+    (usage.output_tokens / 1_000_000) * outRate;
+  console.log(
+    `[token-usage] ${label} model=${model} in=${usage.input_tokens} out=${usage.output_tokens} ~$${cost.toFixed(5)}`,
+  );
+}
+
+export * from './story-generator';
+export * from './quote-generator';
+export * from './deep-dive';
+export * from './digest-orchestrator';
