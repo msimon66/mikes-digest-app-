@@ -15,12 +15,16 @@ const DOMAIN_AUTHORITY: Record<string, number> = {
   'bloomberg.com': 88,
   'economist.com': 88,
   'techcrunch.com': 78,
-  'arstechnica.com': 78,
+  'arstechnica.com': 80,
   'axios.com': 80,
   'thehill.com': 75,
   'npr.org': 82,
   'foreignpolicy.com': 83,
   'foreignaffairs.com': 85,
+  'aljazeera.com': 80,
+  'wired.com': 78,
+  'technologyreview.com': 84,
+  'theverge.com': 76,
 };
 
 export function getDomainAuthority(domain: string): number {
@@ -87,11 +91,12 @@ export function truncateArticleBody(html: string, maxWords = 500): string {
 
 // RSS feed URLs per pillar
 export const PILLAR_RSS_FEEDS: Record<Pillar, string[]> = {
+  // Focused on international relations, conflicts, and foreign policy — not general world news
   'geopolitical': [
     'https://feeds.reuters.com/reuters/worldNews',
-    'https://feeds.bbci.co.uk/news/world/rss.xml',
-    'https://rss.nytimes.com/services/xml/rss/nyt/World.xml',
     'https://foreignpolicy.com/feed/',
+    'https://foreignaffairs.com/rss.xml',
+    'https://www.aljazeera.com/xml/rss/all.xml',
   ],
   'us-politics': [
     'https://feeds.reuters.com/reuters/politicsNews',
@@ -99,11 +104,12 @@ export const PILLAR_RSS_FEEDS: Record<Pillar, string[]> = {
     'https://thehill.com/rss/syndicator/19109',
     'https://feeds.npr.org/1014/rss.xml',
   ],
+  // Weighted toward technology, AI, and science — not financial markets
   'tech-economy': [
     'https://techcrunch.com/feed/',
-    'https://feeds.bloomberg.com/markets/news.rss',
     'https://feeds.arstechnica.com/arstechnica/index',
-    'https://www.axios.com/feeds/feed.rss',
+    'https://www.wired.com/feed/rss',
+    'https://www.technologyreview.com/feed/',
   ],
 };
 

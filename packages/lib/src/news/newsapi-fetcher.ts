@@ -6,19 +6,21 @@ const NEWSAPI_BASE = 'https://newsapi.org/v2/everything';
 
 // Per-pillar search queries for NewsAPI
 const PILLAR_QUERIES: Record<Pillar, string> = {
+  // Strict geopolitics: international relations, armed conflict, foreign policy, diplomacy
   'geopolitical':
-    'war OR conflict OR diplomacy OR sanctions OR NATO OR UN OR treaty OR military OR election OR coup',
+    'war OR conflict OR diplomacy OR sanctions OR NATO OR "United Nations" OR treaty OR military OR coup OR "foreign policy" OR geopolitics OR "international relations" OR ceasefire OR "peace talks"',
   'us-politics':
     'Congress OR Senate OR "White House" OR Biden OR Trump OR SCOTUS OR legislation OR policy OR Democrats OR Republicans',
+  // Technology and science focused — de-emphasises pure financial/market news
   'tech-economy':
-    'AI OR "artificial intelligence" OR tech OR economy OR Fed OR inflation OR markets OR GDP OR earnings OR startup',
+    'AI OR "artificial intelligence" OR technology OR science OR "machine learning" OR robotics OR "space exploration" OR biotech OR "climate technology" OR innovation OR research OR breakthrough OR "quantum computing" OR cybersecurity',
 };
 
 // Top sources per pillar for NewsAPI filtering
 const PILLAR_SOURCES: Record<Pillar, string> = {
-  'geopolitical': 'reuters,associated-press,bbc-news,the-guardian-uk,al-jazeera-english',
+  'geopolitical': 'reuters,associated-press,al-jazeera-english,the-guardian-uk,foreign-policy',
   'us-politics': 'reuters,associated-press,politico,npr,the-hill,axios',
-  'tech-economy': 'techcrunch,ars-technica,bloomberg,reuters,axios,the-verge',
+  'tech-economy': 'techcrunch,ars-technica,wired,the-verge,reuters',
 };
 
 interface NewsApiArticle {

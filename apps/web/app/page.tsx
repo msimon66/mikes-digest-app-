@@ -24,7 +24,7 @@ import { EmptyStateCard } from '@/components/error/EmptyStateCard';
 const PILLAR_LABELS: Record<string, string> = {
   geopolitical: 'Geopolitical Events',
   'us-politics': 'U.S. Politics',
-  'tech-economy': 'Technology & Economy',
+  'tech-economy': 'Technology & Science',
 };
 
 const PILLAR_ORDER = ['geopolitical', 'us-politics', 'tech-economy'] as const;

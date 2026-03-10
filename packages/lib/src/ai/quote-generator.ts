@@ -14,7 +14,7 @@ function extractThemes(stories: Story[]): string {
   const pillarThemes: Record<string, string> = {
     'geopolitical': 'international conflict, diplomacy, power',
     'us-politics': 'governance, democracy, policy',
-    'tech-economy': 'technology, markets, economic change',
+    'tech-economy': 'technology, science, innovation, human progress',
   };
 
   const activePillars = [...new Set(stories.map(s => s.pillar))];
